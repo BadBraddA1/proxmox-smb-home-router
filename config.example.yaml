@@ -1,0 +1,50 @@
+# Copy to /etc/smb-home-router/config.yaml and edit paths for your setup.
+
+# SMB share mounted here (see mount-smb.sh or /etc/fstab).
+watch_dir: /mnt/smb/inbox
+
+# How often to scan for new files. Polling is more reliable than inotify on CIFS.
+poll_seconds: 10
+
+# Wait until a file stops growing before moving it (handles slow uploads).
+settle_seconds: 30
+settle_checks: 3
+
+# move | copy
+action: move
+
+log_file: /var/log/smb-home-router.log
+state_file: /var/lib/smb-home-router/state.json
+
+include_hidden: false
+delete_empty_dirs: true
+
+# First matching route wins. Put a catch-all default route last.
+routes:
+  - name: photos
+    extensions: [jpg, jpeg, png, gif, heic, webp, raw, cr2, nef]
+    home: /mnt/media/photos
+
+  - name: documents
+    extensions: [pdf, doc, docx, xls, xlsx, ppt, pptx, txt, csv]
+    home: /mnt/media/documents
+
+  - name: video
+    extensions: [mp4, mkv, avi, mov, m4v, wmv]
+    home: /mnt/media/movies
+
+  - name: music
+    extensions: [mp3, flac, wav, m4a, aac, ogg]
+    home: /mnt/media/music
+
+  # Example filename rules (optional):
+  # - name: wife-phone
+  #   globs: ["IMG_*", "VID_*"]
+  #   home: /mnt/media/phone-drops
+  #
+  # - name: receipts
+  #   regex: "receipt|invoice"
+  #   home: /mnt/media/receipts
+
+  - name: default
+    home: /mnt/smb/unsorted

@@ -1,0 +1,15 @@
+[Unit]
+Description=Route new SMB inbox files to home folders
+After=network-online.target smb-home-mount.service
+Wants=network-online.target
+RequiresMountsFor=/mnt/smb/inbox
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/smb-home-router -c /etc/smb-home-router/config.yaml
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

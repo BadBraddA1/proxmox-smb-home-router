@@ -1,0 +1,14 @@
+[Unit]
+Description=Mount SMB inbox share for smb-home-router
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/smb-home-router/mount.env
+ExecStart=/usr/local/bin/smb-home-mount
+ExecStop=/bin/umount /mnt/smb/inbox
+
+[Install]
+WantedBy=multi-user.target
