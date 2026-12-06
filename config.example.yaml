@@ -38,7 +38,7 @@ routes:
     home: /mnt/media/music
 
   # Example filename rules (optional):
-  # - name: wife-phone
+  # - name: camera-uploads
   #   globs: ["IMG_*", "VID_*"]
   #   home: /mnt/media/phone-drops
   #
